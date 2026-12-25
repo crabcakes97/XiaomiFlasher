@@ -35,3 +35,41 @@ Adds fixed ADB battery, storage and recent crash-log commands with one authorize
 - Android USB host discovery and consent: https://developer.android.com/develop/connectivity/usb/host
 - Qualcomm's development resources and verified-company access process: https://www.qualcomm.com/support/working-with-qualcomm
 - A development-board workflow is not evidence of Xiaomi handset compatibility. An OEM-supported, authenticated handset service backend is necessary before any actual service-mode writes can be validated. Current Qualcomm support is descriptor and offline log review only.
+
+
+---
+
+## 简体中文 / Xiaomi Flasher 0.7 预览版
+
+**CRONCH Labs 🐔 | 炸鸡之王（crabcakes97）**
+
+Xiaomi Flasher 是基于 Moto Flasher 2.0.30 标准 Fastboot 工具开发的实验性安卓对安卓刷机工具。需要已获得 root 权限的 AArch64 安卓主机和 USB OTG 数据线。QA 版包名为 `com.cronch.xiaomiflasher.qa`，可与 0.5 版共存，并覆盖安装同签名的 0.6 QA 版。
+
+### 已实现功能
+
+- **界面：** 深色主题、小米橙色点缀，包含首页、ROM、刷机、日志、USB、ADB、BROM、EDL 页面。
+- **固件检查：** 直接读取 ZIP/TGZ，支持进度显示、取消、镜像类型、文件大小及 SHA-256 校验；不执行固件包中的脚本。
+- **Fastboot：** 只读查询设备型号、分区、当前槽位和运行模式。可解析已解压的小米 Fastboot ROM，检查镜像引用、大小及型号，不执行厂商脚本。
+- **ADB：** 针对一台已授权的 USB 设备读取型号、系统版本、电池状态、存储使用情况及近期崩溃日志；重启至系统、Recovery 或 Bootloader 前须确认并重新核对目标。
+- **USB：** 通过 USB 描述符识别可能的 Qualcomm EDL、MediaTek BROM/Preloader 及 Fastboot 设备。Qualcomm 页面可查看接口和端点数量，并离线分析 Sahara/Firehose 文本日志。
+- **实验性 Recovery 安装：** 目前仅支持已解锁的小米 15 Pro（haotian），必须处于 Bootloader Fastboot 模式。检查型号、解锁状态、槽位和 Recovery 分区大小，以及镜像结构和 SHA-256；仅写入确认的当前 Recovery 槽位，不清除数据或自动重启。其他机型为只读识别和固件检查。
+
+### BROM 与 EDL 的当前状态
+
+MediaTek 页面可检查用户提供的厂商 DA、授权文件（auth）及 scatter 清单；Qualcomm 页面可离线检查 programmer 文件、rawprogram XML 及现有服务工具日志。
+
+**当前版本尚未实现实际 Antumbra、Sahara 或 Firehose 通信引擎，不支持实际 BROM/EDL 刷写或完整 ROM 刷写。** 文件哈希不代表 OEM 签名或设备授权。实际服务模式写入需要适用于对应机型、能够执行厂商授权检查的后端。当前版本不包含验证绕过或漏洞利用。
+
+### 编译与测试
+
+完整 0.7 QA 源码位于仓库中的 [XiaomiFlasher-0.7-QA-source.zip](XiaomiFlasher-0.7-QA-source.zip)。解压后包含 Java 源码、资源、构建脚本及依赖许可证。
+
+编译需要 Android SDK Platform 34、Build Tools 34.0.0、JDK 21 和 zip 工具。设置 `ANDROID_HOME`、`JAVA_HOME`、`KEYSTORE`、`KS_PASS` 后执行 `./build.sh`。请使用自己的签名密钥；源码未包含任何私有密钥。
+
+本版本已通过编译、签名验证和离线模拟测试。尚未独立验证真实手机 USB OTG、Recovery 启动或服务模式写入。使用前请备份 Recovery，保留已知正常的恢复镜像；Fastboot 写入成功不代表 Recovery 一定能启动。若失败或超时，请勿盲目重试。
+
+### 来源与许可证
+
+基于 crabcakes97/Moto-Flasher- 的标准工具开发。源码包内含 Apache-2.0 许可证及上游 AGPL-3.0 许可证文本（LICENSE.penumbra）；本版本未包含 Antumbra 代码或二进制文件。ADB/Fastboot 依赖来源请参阅源码包中的 ADB-PROVENANCE.md 与 FASTBOOT-PROVENANCE.md。
+
+官方资料：[Android USB Host](https://developer.android.com/develop/connectivity/usb/host) · [Qualcomm 开发者支持](https://www.qualcomm.com/support/working-with-qualcomm)。
