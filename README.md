@@ -14,7 +14,9 @@ Experimental Android prototype adapted from the standard fastboot tooling of Mot
 
 Source and licenses: derived from crabcakes97/Moto-Flasher-; retain upstream Apache-2.0 LICENSE and upstream AGPL-3.0 text (LICENSE.penumbra) for licensing continuity. No Antumbra code or binary is included. Bundled Android fastboot and libraries come from the same upstream Termux android-tools package; see FASTBOOT-PROVENANCE.md and ADB-PROVENANCE.md. Service-mode writes (Qualcomm EDL and MediaTek BROM) are not included; a supported manufacturer-authorized implementation would be required. No authorization bypass or exploit is included.
 
-Build requires Android SDK platform 34/build-tools 34.0.0 and JDK 21 (compiler module), zip. Set ANDROID_HOME, JAVA_HOME, KEYSTORE, KS_PASS; run ./build.sh. Preview 0.4 reuses the 0.3 local development key; no production key shipped. If updating an earlier preview signed with a different development key, uninstall that preview before installation.
+The complete 0.7 QA source is unpacked at the repository root: [src/](src/), [assets/](assets/), [res/](res/), AndroidManifest.xml, build script and dependency licenses.
+
+Build requires Android SDK platform 34/build-tools 34.0.0, JDK 21 (compiler module), and zip. Set ANDROID_HOME, JAVA_HOME, KEYSTORE, KS_PASS; run ./build.sh. The distributed 0.7 QA build installs beside 0.5 and updates the same-signed 0.6 QA build. Use your own signing key when building from source; no private signing keys are included.
 
 Tests:
 - java src/com/cronch/xiaomiflasher/RomPlan.java
@@ -26,7 +28,7 @@ BROM and EDL each have a dedicated tab. MediaTek scatter files and Qualcomm rawp
 ## 0.6 Qualcomm diagnostics
 Adds bounded offline Sahara/Firehose text-log summary, including authorization, disconnect and timeout mentions, without echoing raw logs. USB scan reports Qualcomm interface and bulk-endpoint counts without opening a USB connection. These are preparation and diagnostics, not a Sahara or Firehose transport implementation.
 
-This QA build uses a separate development signing key because the original preview key password was not available. No private keys are included in the source archive.
+This QA build uses a separate development signing key because the original preview key password was not available. No private keys are included in the source repository.
 
 ## 0.7 ADB toolbox and BROM preflight
 Adds fixed ADB battery, storage and recent crash-log commands with one authorized USB target, explicit confirmation and target recheck for system/recovery/bootloader reboot. BROM shows whether all three user-provided DA/auth/scatter inputs have been read; this does not establish authenticity or authorize a service operation. Actual Antumbra/Sahara/Firehose backend is not included.
@@ -62,7 +64,7 @@ MediaTek 页面可检查用户提供的厂商 DA、授权文件（auth）及 sca
 
 ### 编译与测试
 
-完整 0.7 QA 源码位于仓库中的 [XiaomiFlasher-0.7-QA-source.zip](XiaomiFlasher-0.7-QA-source.zip)。解压后包含 Java 源码、资源、构建脚本及依赖许可证。
+完整 0.7 QA 源码已展开到仓库根目录，包含 [src/](src/)、[assets/](assets/)、[res/](res/)、AndroidManifest.xml、构建脚本及依赖许可证。
 
 编译需要 Android SDK Platform 34、Build Tools 34.0.0、JDK 21 和 zip 工具。设置 `ANDROID_HOME`、`JAVA_HOME`、`KEYSTORE`、`KS_PASS` 后执行 `./build.sh`。请使用自己的签名密钥；源码未包含任何私有密钥。
 
@@ -70,6 +72,6 @@ MediaTek 页面可检查用户提供的厂商 DA、授权文件（auth）及 sca
 
 ### 来源与许可证
 
-基于 crabcakes97/Moto-Flasher- 的标准工具开发。源码包内含 Apache-2.0 许可证及上游 AGPL-3.0 许可证文本（LICENSE.penumbra）；本版本未包含 Antumbra 代码或二进制文件。ADB/Fastboot 依赖来源请参阅源码包中的 ADB-PROVENANCE.md 与 FASTBOOT-PROVENANCE.md。
+基于 crabcakes97/Moto-Flasher- 的标准工具开发。仓库包含 Apache-2.0 许可证及上游 AGPL-3.0 许可证文本（LICENSE.penumbra）；本版本未包含 Antumbra 代码或二进制文件。ADB/Fastboot 依赖来源请参阅仓库根目录中的 ADB-PROVENANCE.md 与 FASTBOOT-PROVENANCE.md。
 
 官方资料：[Android USB Host](https://developer.android.com/develop/connectivity/usb/host) · [Qualcomm 开发者支持](https://www.qualcomm.com/support/working-with-qualcomm)。
